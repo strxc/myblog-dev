@@ -2,6 +2,7 @@
 
 - 作者：郝寿辰（学号：2024214408）
 - 仓库：https://github.com/strxc/myblog-dev
+- 公网地址：<https://strxc.pythonanywhere.com>
 - 课程：软件过程与项目管理实践 · 实验3&4
 
 ## 项目简介
@@ -106,9 +107,11 @@ PlantUML 源码位于 `docs/uml/*.puml`；另见 Wiki《系统设计说明》。
 
 ## 部署
 
-- 公网地址：部署完成后填写（PythonAnywhere）
-- 部署步骤：手动从 GitHub 拉取代码，配置 WSGI 入口 `from app import app as application`，静态文件映射 `/static/`。
-- 数据库文件位于 PythonAnywhere 持久文件系统中，重新加载代码不会清空数据。
+- 公网地址：**<https://strxc.pythonanywhere.com>**（已部署并可访问）
+- 部署平台：PythonAnywhere，用户名 `strxc`，Python 3.13，Manual configuration（WSGI）
+- 部署步骤：Bash 控制台 `git clone` → 创建 venv → `pip install -r requirements.txt` → Web 页面配置 Source/Working directory/Virtualenv/Static → WSGI 文件 `from app import app as application` → Reload。
+- 数据库文件 `/home/strxc/myblog-dev/data/blog.db` 位于 PythonAnywhere 持久文件系统中，重新加载代码不会清空数据。
+- 公网验收：首页、搜索/分类、作者提交审核、管理员审核通过、文章详情、评论均可正常使用；Reload 后新文章与评论仍保留。
 
 ## 已知限制
 
