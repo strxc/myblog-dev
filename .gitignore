@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# 虚拟环境（本任务使用 D:\Develope Tools 下的隔离环境）
+.venv/
+venv/
+
+# 本地数据库与运行数据（不提交）
+*.db
+*.sqlite3
+data/
+instance/
+
+# 密钥与本地配置
+.env
