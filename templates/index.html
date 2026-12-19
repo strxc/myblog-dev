@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}首页{% endblock %}
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>myblog 个人博客系统</h1>
+    <p>记录学习与生活 · 2024214408 郝寿辰</p>
+  </div>
+  <form class="search-form" method="get" action="{{ url_for('articles.index') }}">
+    <input type="search" name="q" value="{{ q }}" placeholder="搜索标题或内容">
+    <button class="btn" type="submit">搜索</button>
+  </form>
+</section>
+
+<section class="filter-row" aria-label="分类筛选">
+  <a class="chip {% if not category_id %}active{% endif %}" href="{{ url_for('articles.index', q=q or none) }}">全部</a>
+  {% for c in categories %}
+    <a class="chip {% if category_id == c.id %}active{% endif %}" href="{{ url_for('articles.index', category=c.id, q=q or none) }}">{{ c.name }}</a>
+  {% endfor %}
+</section>
+
+{% if articles %}
+  <div class="article-list">
+    {% for a in articles %}
+      <article class="card">
+        <h2><a href="{{ url_for('articles.article_detail', article_id=a.id) }}">{{ a.title }}</a></h2>
+        <p class="meta">作者：{{ a.username }} · 分类：{{ a.category_name or '未分类' }} · 发布于 {{ a.published_at or a.created_at }}</p>
+        {% set article_tags = tags_map.get(a.id, []) %}
+        {% if article_tags %}
+          <p class="tags">
+            {% for t in article_tags %}<span class="tag">#{{ t }}</span>{% endfor %}
+          </p>
+        {% endif %}
+        <p class="excerpt">{{ a.content[:160] }}{% if a.content|length > 160 %}…{% endif %}</p>
+        <a class="read-more" href="{{ url_for('articles.article_detail', article_id=a.id) }}">阅读全文 →</a>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="empty">没有找到文章。{% if g.user %}<a href="{{ url_for('articles.article_new') }}">写第一篇文章</a>{% endif %}</p>
+{% endif %}
+{% endblock %}

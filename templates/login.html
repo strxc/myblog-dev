@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}登录{% endblock %}
+{% block content %}
+<section class="panel narrow">
+  <h1>登录</h1>
+  <form method="post" class="form">
+    <input type="hidden" name="next" value="{{ next_url }}">
+    <label>用户名
+      <input type="text" name="username" value="{{ username }}" autocomplete="username" required>
+    </label>
+    <label>密码
+      <input type="password" name="password" autocomplete="current-password" required>
+    </label>
+    <div class="actions">
+      <button class="btn" type="submit">登录</button>
+    </div>
+  </form>
+  <p class="muted">还没有账号？<a href="{{ url_for('auth.register') }}">注册</a></p>
+  <p class="muted">演示账号：作者 author / author123456；管理员 admin / admin123456</p>
+</section>
+{% endblock %}

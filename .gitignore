@@ -3,6 +3,7 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .pytest_cache/
+pytest-cache-files-*/
 
 # 虚拟环境（本任务使用 D:\Develope Tools 下的隔离环境）
 .venv/

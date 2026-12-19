@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}文章审核{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>待审核文章</h1>
+  <a class="btn secondary" href="{{ url_for('admin.manage') }}">分类与标签管理</a>
+</div>
+
+{% if articles %}
+  {% for a in articles %}
+    <article class="card">
+      <h2><a href="{{ url_for('articles.article_detail', article_id=a.id) }}">{{ a.title }}</a></h2>
+      <p class="meta">作者：{{ a.username }} · 分类：{{ a.category_name or '未分类' }} · 提交时间：{{ a.updated_at }}</p>
+      <p class="excerpt">{{ a.content[:200] }}{% if a.content|length > 200 %}…{% endif %}</p>
+      <form method="post" action="{{ url_for('admin.review_action', article_id=a.id) }}" class="review-form">
+        <label>驳回原因（驳回时必填）
+          <input type="text" name="reason" maxlength="200" placeholder="例如：内容需要补充">
+        </label>
+        <div class="actions">
+          <button class="btn" type="submit" name="action" value="approve">审核通过</button>
+          <button class="btn danger" type="submit" name="action" value="reject">驳回</button>
+          <a class="btn secondary" href="{{ url_for('articles.article_detail', article_id=a.id) }}">查看全文</a>
+        </div>
+      </form>
+    </article>
+  {% endfor %}
+{% else %}
+  <p class="empty">当前没有待审核文章。</p>
+{% endif %}
+{% endblock %}

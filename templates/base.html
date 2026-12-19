@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}首页{% endblock %} · myblog</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ url_for('articles.index') }}">myblog</a>
+      <nav class="nav" aria-label="主导航">
+        <a href="{{ url_for('articles.index') }}">首页</a>
+        {% if g.user %}
+          <a href="{{ url_for('articles.article_new') }}">写文章</a>
+          <a href="{{ url_for('articles.my_articles') }}">我的文章</a>
+          {% if g.user['role'] == 'admin' %}
+            <a href="{{ url_for('admin.review_list') }}">审核</a>
+            <a href="{{ url_for('admin.manage') }}">分类/标签</a>
+          {% endif %}
+          <span class="nav-user">{{ g.user['username'] }}（{{ ROLE_LABELS[g.user['role']] }}）</span>
+          <form class="inline" method="post" action="{{ url_for('auth.logout') }}">
+            <button class="link-btn" type="submit">退出</button>
+          </form>
+        {% else %}
+          <a href="{{ url_for('auth.login') }}">登录</a>
+          <a href="{{ url_for('auth.register') }}">注册</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-list">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">myblog 个人博客系统 · 2024214408 郝寿辰</div>
+  </footer>
+</body>
+</html>
