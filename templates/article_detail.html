@@ -54,4 +54,37 @@
     {% endif %}
   </section>
 {% endif %}
+
+<section class="panel" id="comments">
+  <h2>评论（{{ comments|length }}）</h2>
+  {% if comments %}
+    <ul class="comment-list">
+      {% for c in comments %}
+        <li class="comment">
+          <div class="comment-meta">{{ c.username }} · {{ c.created_at }}</div>
+          <div class="comment-content">{{ c.content }}</div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="muted">还没有评论，来发表第一条评论吧。</p>
+  {% endif %}
+
+  {% if article.status == 'published' %}
+    {% if g.user %}
+      <form method="post" action="{{ url_for('comments.add_comment', article_id=article.id) }}" class="form">
+        <label>发表评论
+          <textarea name="content" rows="3" maxlength="2000" required placeholder="说说你的看法"></textarea>
+        </label>
+        <div class="actions">
+          <button class="btn" type="submit">发表评论</button>
+        </div>
+      </form>
+    {% else %}
+      <p class="muted"><a href="{{ url_for('auth.login', next=request.path) }}">登录</a>后可以发表评论。</p>
+    {% endif %}
+  {% else %}
+    <p class="muted">文章发布后才能评论。</p>
+  {% endif %}
+</section>
 {% endblock %}

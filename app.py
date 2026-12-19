@@ -6,6 +6,7 @@ from flask import Flask, g, render_template, session
 from admin import admin_bp
 from articles import articles_bp
 from auth import auth_bp
+from comments import comments_bp
 from db import (
     AUDIT_LABELS,
     DEFAULT_DATABASE,
@@ -31,6 +32,7 @@ def create_app(test_config=None):
     app.register_blueprint(auth_bp)
     app.register_blueprint(articles_bp)
     app.register_blueprint(admin_bp)
+    app.register_blueprint(comments_bp)
 
     @app.before_request
     def load_logged_in_user():
