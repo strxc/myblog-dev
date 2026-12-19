@@ -1,0 +1,37 @@
+@startuml
+!pragma layout smetana
+title myblog 个人博客系统 — 用例图\n2024214408 郝寿辰
+left to right direction
+skinparam defaultFontName "Microsoft YaHei"
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+actor "访客" as Visitor
+actor "注册用户（作者）" as Author
+actor "管理员" as Admin
+
+rectangle "myblog 个人博客系统" {
+  usecase "注册账号" as UC_Register
+  usecase "登录" as UC_Login
+  usecase "浏览/搜索文章" as UC_Browse
+  usecase "发布/编辑文章" as UC_Publish
+  usecase "评论文章" as UC_Comment
+  usecase "审核文章" as UC_Review
+  usecase "下线文章" as UC_Offline
+  usecase "管理分类与标签" as UC_Manage
+}
+
+Visitor --> UC_Register
+Visitor --> UC_Login
+Visitor --> UC_Browse
+Author --> UC_Publish
+Author --> UC_Comment
+Admin --> UC_Review
+Admin --> UC_Offline
+Admin --> UC_Manage
+
+UC_Publish ..> UC_Login : <<include>>
+UC_Comment ..> UC_Login : <<include>>
+UC_Review ..> UC_Publish : <<extend>>
+@enduml

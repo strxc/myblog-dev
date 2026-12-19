@@ -1,0 +1,83 @@
+@startuml
+!pragma layout smetana
+title myblog 个人博客系统 — 类图\n2024214408 郝寿辰
+skinparam defaultFontName "Microsoft YaHei"
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+abstract class User {
+  - id : int
+  - username : str
+  - passwordHash : str
+  - role : str
+  - createdAt : datetime
+  + login() : bool
+  + logout() : void
+}
+
+class Admin {
+  + review(articleId, action, reason) : void
+  + offline(articleId) : void
+}
+
+class Article {
+  - id : int
+  - title : str
+  - content : text
+  - status : str
+  - createdAt : datetime
+  - updatedAt : datetime
+  - publishedAt : datetime
+}
+
+class Category {
+  - id : int
+  - name : str
+}
+
+class Tag {
+  - id : int
+  - name : str
+}
+
+class ArticleTag {
+  - articleId : int
+  - tagId : int
+}
+
+class Comment {
+  - id : int
+  - content : text
+  - createdAt : datetime
+}
+
+class AuditRecord {
+  - id : int
+  - action : str
+  - reason : str
+  - createdAt : datetime
+}
+
+class ArticleService {
+  + publish(article) : void
+  + submitForReview(article) : void
+  + addComment(article, comment) : void
+  + review(article, action, reason) : void
+}
+
+User <|-- Admin
+User "1" -- "0..*" Article : 撰写
+Category "1" -- "0..*" Article : 分类
+User "1" -- "0..*" Comment : 发表
+Article "1" -- "0..*" Comment : 拥有
+User "1" -- "0..*" AuditRecord : 审核人
+Article "1" -- "0..*" AuditRecord : 审核记录
+Article "0..*" -- "0..*" Tag : 标注
+(Article, Tag) .. ArticleTag
+ArticleService ..> Article : 依赖
+ArticleService ..> Comment : 依赖
+
+note bottom of Admin : 实现时用 User.role = 'admin' 区分管理员
+note bottom of ArticleTag : 文章-标签关联表（多对多）
+@enduml

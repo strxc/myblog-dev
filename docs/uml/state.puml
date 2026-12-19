@@ -1,0 +1,23 @@
+@startuml
+title myblog 个人博客系统 — 文章状态图\n2024214408 郝寿辰
+skinparam defaultFontName "Microsoft YaHei"
+skinparam defaultFontSize 14
+skinparam shadowing false
+
+state "草稿" as Draft
+state "待审核" as Pending
+state "已发布" as Published
+state "已驳回" as Rejected
+state "已下线" as Offline
+
+[*] --> Draft : 创建文章
+Draft --> Pending : 提交审核
+Pending --> Published : 审核通过
+Pending --> Rejected : 审核驳回
+Rejected --> Draft : 重新编辑
+Published --> Offline : 管理员下线
+Offline --> Draft : 重新编辑
+
+note right of Pending : 管理员审核\n（通过 / 驳回）
+note bottom of Offline : 下线后作者可重新编辑，再次提交审核
+@enduml
