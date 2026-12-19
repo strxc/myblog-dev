@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }}{% endblock %}
+{% block content %}
+<article class="article-full">
+  <div class="article-head">
+    <h1>{{ article.title }}</h1>
+    <p class="meta">
+      作者：{{ article.username }} · 分类：{{ article.category_name or '未分类' }}
+      · 创建：{{ article.created_at }}
+      {% if article.published_at %} · 发布：{{ article.published_at }}{% endif %}
+    </p>
+    <p>
+      <span class="badge status-{{ article.status }}">{{ STATUS_LABELS[article.status] }}</span>
+      {% for t in tags %}<span class="tag">#{{ t }}</span>{% endfor %}
+    </p>
+    {% if g.user and g.user['id'] == article.author_id and article.status in ['draft', 'rejected', 'offline'] %}
+      <p class="actions">
+        <a class="btn" href="{{ url_for('articles.article_edit', article_id=article.id) }}">编辑文章</a>
+      </p>
+    {% endif %}
+  </div>
+  <div class="article-content">{{ article.content }}</div>
+</article>
+
+{% if g.user and g.user['role'] == 'admin' %}
+  <section class="panel">
+    <h2>管理员操作</h2>
+    {% if article.status == 'pending' %}
+      <form method="post" action="{{ url_for('admin.review_action', article_id=article.id) }}" class="review-form">
+        <label>驳回原因（驳回时必填）
+          <input type="text" name="reason" maxlength="200" placeholder="例如：内容需要补充">
+        </label>
+        <div class="actions">
+          <button class="btn" type="submit" name="action" value="approve">审核通过</button>
+          <button class="btn danger" type="submit" name="action" value="reject">驳回</button>
+        </div>
+      </form>
+    {% elif article.status == 'published' %}
+      <form method="post" action="{{ url_for('admin.offline', article_id=article.id) }}"
+            onsubmit="return confirm('确认下线该文章？');">
+        <button class="btn danger" type="submit">下线文章</button>
+      </form>
+    {% else %}
+      <p class="muted">当前状态无可执行的管理操作。</p>
+    {% endif %}
+
+    {% if audits %}
+      <h3>审核记录</h3>
+      <ul class="audit-list">
+        {% for a in audits %}
+          <li>{{ a.created_at }} · {{ a.reviewer }} · {{ AUDIT_LABELS.get(a.action, a.action) }}{% if a.reason %} · {{ a.reason }}{% endif %}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </section>
+{% endif %}
+{% endblock %}

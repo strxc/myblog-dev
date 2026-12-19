@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}分类与标签管理{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>分类与标签管理</h1>
+  <a class="btn secondary" href="{{ url_for('admin.review_list') }}">返回审核</a>
+</div>
+
+<div class="grid-two">
+  <section class="panel">
+    <h2>分类</h2>
+    <form method="post" action="{{ url_for('admin.manage') }}" class="add-form">
+      <input type="hidden" name="action" value="add">
+      <input type="hidden" name="kind" value="category">
+      <input type="text" name="name" placeholder="新分类名称" maxlength="30" required>
+      <button class="btn" type="submit">添加</button>
+    </form>
+    <ul class="manage-list">
+      {% for c in categories %}
+        <li>
+          <span>{{ c.name }} <span class="muted">（{{ c.article_count }} 篇文章）</span></span>
+          <form class="inline" method="post" action="{{ url_for('admin.manage') }}"
+                onsubmit="return confirm('删除分类后，相关文章将变为未分类。确认？');">
+            <input type="hidden" name="action" value="delete">
+            <input type="hidden" name="kind" value="category">
+            <input type="hidden" name="id" value="{{ c.id }}">
+            <button class="btn small danger" type="submit">删除</button>
+          </form>
+        </li>
+      {% else %}
+        <li class="muted">暂无分类</li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>标签</h2>
+    <form method="post" action="{{ url_for('admin.manage') }}" class="add-form">
+      <input type="hidden" name="action" value="add">
+      <input type="hidden" name="kind" value="tag">
+      <input type="text" name="name" placeholder="新标签名称" maxlength="30" required>
+      <button class="btn" type="submit">添加</button>
+    </form>
+    <ul class="manage-list">
+      {% for t in tags %}
+        <li>
+          <span>{{ t.name }} <span class="muted">（{{ t.article_count }} 篇文章）</span></span>
+          <form class="inline" method="post" action="{{ url_for('admin.manage') }}"
+                onsubmit="return confirm('确认删除该标签？');">
+            <input type="hidden" name="action" value="delete">
+            <input type="hidden" name="kind" value="tag">
+            <input type="hidden" name="id" value="{{ t.id }}">
+            <button class="btn small danger" type="submit">删除</button>
+          </form>
+        </li>
+      {% else %}
+        <li class="muted">暂无标签</li>
+      {% endfor %}
+    </ul>
+  </section>
+</div>
+{% endblock %}

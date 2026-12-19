@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ '编辑文章' if article else '写文章' }}{% endblock %}
+{% block content %}
+<section class="panel">
+  <h1>{{ '编辑文章' if article else '写文章' }}</h1>
+  {% if article %}
+    <p class="meta">当前状态：<span class="badge status-{{ article.status }}">{{ STATUS_LABELS[article.status] }}</span></p>
+  {% endif %}
+  <form method="post" class="form">
+    <label>标题
+      <input type="text" name="title" value="{{ form.title }}" maxlength="120" required>
+    </label>
+    <label>分类
+      <select name="category_id">
+        <option value="">未分类</option>
+        {% for c in categories %}
+          <option value="{{ c.id }}" {% if form.category_id and form.category_id|int == c.id %}selected{% endif %}>{{ c.name }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>标签（用逗号分隔，最多 10 个）
+      <input type="text" name="tags" value="{{ form.tags }}" placeholder="Python, Flask, 课程">
+    </label>
+    <label>正文
+      <textarea name="content" rows="14" required>{{ form.content }}</textarea>
+    </label>
+    <div class="actions">
+      <button class="btn secondary" type="submit" name="action" value="draft">保存草稿</button>
+      <button class="btn" type="submit" name="action" value="submit">保存并提交审核</button>
+    </div>
+    <p class="muted">提示：文章提交后进入“待审核”，管理员审核通过后才会在首页公开显示。</p>
+  </form>
+</section>
+{% endblock %}
