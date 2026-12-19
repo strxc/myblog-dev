@@ -13,7 +13,7 @@
 | `p2-02-iteration.png` | `Sprint` 字段设置：`Sprint 1`，1 week，Dec 19 – Dec 25 | 迭代及起止日期 |
 | `p2-03-tasks.png` | 7 个 Issue 全部 Assignee=`strxc`，Sprint=`Sprint 1` | ≥3 任务、指派自己、纳入迭代 |
 | `p2-04-status.png` | 按 Status 分组：Todo 5、In progress 1（#2）、Done 1（#1） | 状态更新证据 |
-| `p2-05-wiki-design.png` | Wiki《系统设计说明》页头，含作者与学号 | Wiki 文档 1 |
+| `p2-05-wiki-design.png` | Wiki《系统设计说明》（最终版，含作者、学号与公网地址） | Wiki 文档 1 |
 | `p2-06-wiki-devlog.png` | Wiki《开发记录》全文（问题表 + 部署与验收记录，补拍） | Wiki 文档 2 |
 | `p2-06-wiki-devlog-header.png` | 原《开发记录》页头截图（保留备查） | 备选 |
 | `p2-07-repo-commits.png` | GitHub 仓库提交历史（main，补拍） | 代码托管、提交历史 |
